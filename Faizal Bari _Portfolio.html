@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Faizal Bari | Python Developer, Chennai</title>
+<meta name="claude:search" content="Personal portfolio website for an aspiring Python developer: introduction, projects including a working scientific calculator demo, work experience, skills, education, and a contact form that opens Gmail. Light and dark themes. Also called a developer resume site or CV page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Faizal Bari is a Python developer in Chennai working with Python, Django, MySQL and Tkinter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F4F6;--surface:#FFFFFF;--ink:#13222B;--muted:#4A5D68;--line:#D3DCE1;
+  --accent:#2B5C8F;--on-accent:#FFFFFF;--sun:#F0B323;--ok:#1E7A4C;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1A21;--surface:#16252E;--ink:#E8EFF2;--muted:#9DB0BA;--line:#27404C;--accent:#6AA6DC;--on-accent:#0F1A21;--ok:#52C58A;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0F1A21;--surface:#16252E;--ink:#E8EFF2;--muted:#9DB0BA;--line:#27404C;--accent:#6AA6DC;--on-accent:#0F1A21;--ok:#52C58A;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
+.logo{font:800 20px var(--head);color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:18px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:500 14px var(--body);cursor:pointer}
+section{padding:72px 0 8px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.025em;max-width:13ch}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.015em;margin-bottom:22px}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 14px;max-width:62ch}
+.hero{padding-top:56px;display:grid;gap:40px;grid-template-columns:1.25fr 1fr;align-items:start}
+.lead{font-size:19px;color:var(--muted);margin:22px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border-radius:10px;padding:12px 20px;font:600 16px var(--body);text-decoration:none;cursor:pointer;border:2px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--on-accent)}
+.btn.alt{background:transparent;color:var(--accent)}
+.ticket{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 22px;position:relative;border-top:6px solid var(--sun)}
+.ticket dl{margin:0}
+.ticket div{padding:14px 0;border-bottom:2px dashed var(--line)}
+.ticket div:last-child{border-bottom:0}
+.ticket dt{font-size:14px;color:var(--muted)}
+.ticket dd{margin:2px 0 0;font-weight:600}
+.cols{display:grid;gap:26px;grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{margin-bottom:10px;color:var(--muted)}
+.tag{font-size:14px;color:var(--accent);font-weight:600;margin:4px 0 12px}
+.proj{display:grid;gap:26px;grid-template-columns:repeat(2,1fr);align-items:start}
+.demo{grid-row:span 2}
+.xp{list-style:none;margin:0;padding:0;border-left:3px solid var(--sun)}
+.xp li{padding:0 0 28px 24px;position:relative}
+.xp li::before{content:"";position:absolute;left:-10px;top:7px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--sun)}
+.when{font-weight:600;color:var(--accent);font-size:15px}
+.skills{margin:0;display:grid;grid-template-columns:200px 1fr;gap:0}
+.skills dt,.skills dd{padding:14px 0;border-top:1px solid var(--line);margin:0}
+.skills dt{font-weight:700;font-family:var(--head)}
+.edu p{margin-bottom:6px}
+/* calculator */
+.calc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+#ex{width:100%;font:600 22px var(--body);text-align:right;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+#res{min-height:30px;text-align:right;font:700 28px var(--head);padding:6px 4px;overflow-wrap:anywhere}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.keys button{padding:12px 0;font:600 16px var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.keys button.op{color:var(--accent)}
+.keys button.eq{grid-column:span 2;background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.keys button:active{transform:scale(.97)}
+#hist{list-style:none;margin:12px 0 0;padding:0;font-size:14px;color:var(--muted);min-height:20px}
+/* contact */
+form{display:grid;gap:14px;max-width:560px}
+label{font-weight:600;font-size:15px}
+input,textarea{width:100%;font:400 17px var(--body);padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);margin-top:6px}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.row .btn{border-width:2px}
+#status{min-height:24px;font-weight:500;margin:0}
+.contact{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px;align-items:start;margin-top:8px}
+.details{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 22px}
+.details div{padding:14px 0;border-bottom:1px solid var(--line)}
+.details div:last-child{border-bottom:0}
+.details dt{font-size:14px;color:var(--muted)}
+.details dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}
+@media (max-width:760px){
+  .hero,.cols,.proj,.contact{grid-template-columns:1fr}
+  .demo{grid-row:auto}
+  .skills{grid-template-columns:1fr}
+  .skills dt{border-bottom:0;padding-bottom:0}
+  .skills dd{border-top:0;padding-top:2px}
+  section{padding-top:52px}
+  nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Faizal Bari</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero" style="padding-top:56px">
+    <div>
+      <h1>From repairing phones to writing Python.</h1>
+      <p class="lead">I’m Faizal Bari, a Python developer based in Chennai. I build with Python, Django, MySQL and Tkinter, and I debug software the way I diagnose hardware: one fault at a time.</p>
+      <div class="btns">
+        <a class="btn main" href="#projects">Try the calculator</a>
+        <a class="btn alt" href="#contact">Email me</a>
+        <a class="btn alt" href="https://github.com/FaizalBari" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <aside class="ticket" aria-label="Current status">
+      <dl>
+        <div><dt>Right now</dt><dd>Mobile Technician at Mobile Planet, Chennai (since 2023)</dd></div>
+        <div><dt>Training</dt><dd>Python Development Course, 2026</dd></div>
+        <div><dt>Looking for</dt><dd>A junior Python developer role</dd></div>
+        <div><dt>Based in</dt><dd>Chennai, Tamil Nadu, India</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I work with Python, Django, HTML, CSS and MySQL on both the front end and the back end. I’ve built desktop apps with Tkinter and database-backed apps with MySQL, and I keep my code on GitHub.</p>
+    <p>Repairing devices every day means finding the fault, changing one thing at a time, and explaining the fix in plain words. I bring that same habit to debugging code, and I’m looking for a team where I can grow as a software developer.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="proj">
+      <article class="card demo">
+        <h3>Scientific Calculator</h3>
+        <div class="tag">Python, Tkinter</div>
+        <p>A desktop calculator with basic and scientific functions (sine, cosine, tangent, logarithm, square root, factorial), a degree/radian mode, a history panel and dark mode. Below is a web version you can use now.</p>
+        <div class="calc" role="group" aria-label="Scientific calculator demo">
+          <input id="ex" type="text" inputmode="text" autocomplete="off" aria-label="Expression" placeholder="Type or tap, e.g. sin(30)+5!">
+          <div id="res" aria-live="polite">0</div>
+          <div class="keys" id="keys"></div>
+          <ul id="hist" aria-label="History"></ul>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Student Management System</h3>
+        <div class="tag">Python, MySQL</div>
+        <p>An application that manages student records, with add, update, delete and view functions backed by a MySQL database.</p>
+      </article>
+      <article class="card">
+        <h3>To-Do List Application</h3>
+        <div class="tag">Python, command line</div>
+        <p>A task manager that creates, updates, deletes and completes tasks. It saves tasks to a file, records timestamps and blocks duplicate tasks.</p>
+        <p><a href="https://github.com/FaizalBari" target="_blank" rel="noopener">See all repositories on GitHub</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ol class="xp">
+      <li>
+        <div class="when">2023 to present</div>
+        <h3>Mobile Technician, Mobile Planet</h3>
+        <p>Chennai, Tamil Nadu. Diagnose and repair smartphones and electronic devices, find hardware and software faults, install software and restore device function.</p>
+      </li>
+      <li>
+        <div class="when">2022 to 2023</div>
+        <h3>Document Specialist, RR Donnelley</h3>
+        <p>Chennai, Tamil Nadu. Managed document processing and organization to high accuracy and quality standards, and worked with the team to meet deadlines.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages and frameworks</dt><dd>Python, Django, HTML, CSS</dd>
+      <dt>Data and desktop</dt><dd>MySQL, Python Tkinter for GUI applications</dd>
+      <dt>Development</dt><dd>Frontend and backend development, debugging, troubleshooting, AI-assisted development</dd>
+      <dt>Tools</dt><dd>Git and GitHub for version control and source code management</dd>
+      <dt>Working style</dt><dd>Problem-solving, teamwork, communication, analytical thinking</dd>
+    </dl>
+  </section>
+
+  <section id="education" class="edu">
+    <h2>Education and certifications</h2>
+    <div class="cols">
+      <div class="card"><h3>Bachelor of Computer Applications</h3><p>The New College, Chennai</p><p class="when">2016 to 2019</p></div>
+      <div class="card"><h3>Python Development Course</h3><p>GTech Computer Education, Chennai</p><p class="when">2026</p></div>
+      <div class="card"><h3>EMMC Course</h3><p>IC Fix, Chennai</p><p class="when">2023</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>I’m open to junior Python developer roles and project work. Email is the fastest way to reach me, and I reply as soon as I can.</p>
+    <div class="contact">
+    <dl class="details">
+      <div><dt>Email</dt><dd><a href="mailto:m.fb130297@gmail.com">m.fb130297@gmail.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+916380519719">+91 63805 19719</a></dd></div>
+      <div><dt>Location</dt><dd>Chennai, Tamil Nadu, India</dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/FaizalBari" target="_blank" rel="noopener">github.com/FaizalBari</a></dd></div>
+    </dl>
+    <form id="form" novalidate>
+      <label>Name<input id="nm" type="text" autocomplete="name" required></label>
+      <label>Message<textarea id="msg" required></textarea></label>
+      <div class="row">
+        <button class="btn main" type="submit">Send via Gmail</button>
+        <a class="btn alt" id="mailto" href="mailto:m.fb130297@gmail.com">Open in mail app</a>
+        <button class="btn alt" id="copy" type="button">Copy message</button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Faizal Bari. Chennai, Tamil Nadu, India.</div></footer>
+
+<script>
+(function(){
+  var TO='m.fb130297@gmail.com';
+  var root=document.documentElement;
+
+  /* theme */
+  var tb=document.getElementById('theme');
+  try{var saved=localStorage.getItem('theme');if(saved)root.setAttribute('data-theme',saved)}catch(e){}
+  function current(){var t=root.getAttribute('data-theme');if(t)return t;return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  tb.addEventListener('click',function(){
+    var n=current()==='dark'?'light':'dark';
+    root.setAttribute('data-theme',n);
+    try{localStorage.setItem('theme',n)}catch(e){}
+  });
+
+  /* calculator: small parser, no eval */
+  var mode='deg',ex=document.getElementById('ex'),res=document.getElementById('res'),hist=document.getElementById('hist');
+  function fact(n){if(n<0||n%1!==0||n>170)throw 0;var r=1;for(var i=2;i<=n;i++)r*=i;return r}
+  function rad(v){return mode==='deg'?v*Math.PI/180:v}
+  var F={sin:function(v){return Math.sin(rad(v))},cos:function(v){return Math.cos(rad(v))},tan:function(v){return Math.tan(rad(v))},log:function(v){return Math.log10(v)}};
+  function evaluate(s){
+    var t=s.replace(/\s/g,'').match(/\d+\.?\d*|\.\d+|[a-z]+|[π√]|[-+*\/^()!×÷−]/g)||[],i=0;
+    function pk(){return t[i]}function nx(){return t[i++]}
+    function expr(){var v=term();while(pk()==='+'||pk()==='-'||pk()==='−'){var o=nx(),r=term();v=o==='+'?v+r:v-r}return v}
+    function term(){var v=pw();while(pk()==='*'||pk()==='/'||pk()==='×'||pk()==='÷'){var o=nx(),r=pw();v=(o==='*'||o==='×')?v*r:v/r}return v}
+    function pw(){var b=un();if(pk()==='^'){nx();return Math.pow(b,pw())}return b}
+    function un(){if(pk()==='-'||pk()==='−'){nx();return -un()}if(pk()==='+'){nx();return un()}return po()}
+    function po(){var v=at();while(pk()==='!'){nx();v=fact(v)}return v}
+    function at(){
+      var x=nx();if(x===undefined)throw 0;
+      if(/^[\d.]/.test(x))return parseFloat(x);
+      if(x==='('){var v=expr();if(nx()!==')')throw 0;return v}
+      if(x==='π')return Math.PI;
+      if(x==='√')return Math.sqrt(at());
+      if(F[x]){if(nx()!=='(')throw 0;var a=expr();if(nx()!==')')throw 0;return F[x](a)}
+      throw 0;
+    }
+    var r=expr();if(i<t.length)throw 0;
+    if(!isFinite(r))throw 0;
+    return Number(r.toPrecision(12));
+  }
+  function run(){
+    var s=ex.value.trim();if(!s)return;
+    try{var r=evaluate(s);res.textContent=String(r);
+      var li=document.createElement('li');li.textContent=s+' = '+r;hist.insertBefore(li,hist.firstChild);
+      while(hist.children.length>4)hist.removeChild(hist.lastChild);
+    }catch(e){res.textContent='Check the expression'}
+  }
+  var keys=[['C','C','op'],['⌫','B','op'],['(','('],[')',')'],['÷','÷','op'],
+    ['sin','sin(','op'],['cos','cos(','op'],['tan','tan(','op'],['log','log(','op'],['×','×','op'],
+    ['7','7'],['8','8'],['9','9'],['√','√(','op'],['−','−','op'],
+    ['4','4'],['5','5'],['6','6'],['^','^','op'],['+','+','op'],
+    ['1','1'],['2','2'],['3','3'],['!','!','op'],['π','π','op'],
+    ['0','0'],['.','.'],['Deg','M','op'],['=','=','eq']];
+  var box=document.getElementById('keys');
+  keys.forEach(function(k){
+    var b=document.createElement('button');b.type='button';b.textContent=k[0];
+    if(k[2])b.className=k[2];
+    b.addEventListener('click',function(){
+      var v=k[1];
+      if(v==='C'){ex.value='';res.textContent='0'}
+      else if(v==='B'){ex.value=ex.value.slice(0,-1)}
+      else if(v==='M'){mode=mode==='deg'?'rad':'deg';b.textContent=mode==='deg'?'Deg':'Rad'}
+      else if(v==='='){run()}
+      else{ex.value+=v}
+    });
+    box.appendChild(b);
+  });
+  ex.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run()}});
+
+  /* contact: opens a Gmail compose window */
+  var nm=document.getElementById('nm'),msg=document.getElementById('msg'),st=document.getElementById('status'),mt=document.getElementById('mailto');
+  function subject(){return 'Portfolio enquiry from '+(nm.value.trim()||'a visitor')}
+  function body(){return 'Hello Faizal,'+String.fromCharCode(10,10)+msg.value.trim()+'\n\nRegards,'+String.fromCharCode(10)+(nm.value.trim()||'')}
+  function gmailUrl(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO)+'&su='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body())}
+  function mailtoUrl(){return 'mailto:'+TO+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body())}
+  function sync(){mt.setAttribute('href',mailtoUrl())}
+  nm.addEventListener('input',sync);msg.addEventListener('input',sync);
+  function full(){return 'To: '+TO+String.fromCharCode(10)+'Subject: '+subject()+String.fromCharCode(10,10)+body()}
+  function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(function(){})}}catch(err){}}
+  function launch(){
+    var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/i.test(ua),and=/Android/i.test(ua),url;
+    if(ios)url='googlegmail:///co?to='+encodeURIComponent(TO)+'&subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body());
+    else if(and)url=mailtoUrl();
+    else url=gmailUrl();
+    copyText(full());
+    try{
+      if(ios||and){var a=document.createElement('a');a.href=url;a.rel='noopener';document.body.appendChild(a);a.click();document.body.removeChild(a);return true}
+      var w=window.open(url,'_blank');if(w){w.opener=null;return true}
+    }catch(err){}
+    return false;
+  }
+  function more(){
+    [['Open Gmail in browser',gmailUrl()],['Open mail app',mailtoUrl()]].forEach(function(l,i){
+      if(i)st.appendChild(document.createTextNode(' · '));
+      var a=document.createElement('a');a.href=l[1];a.target='_blank';a.rel='noopener';a.textContent=l[0];st.appendChild(a);
+    });
+  }
+  function say(text,url,label){
+    st.textContent=text+' ';
+    if(url){var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label;st.appendChild(a)}
+  }
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!nm.value.trim()||!msg.value.trim()){say('Add your name and a message first.');return}
+    var url=gmailUrl(),w=null;
+    w=launch();
+    if(w){say('Opening your email with the name and message filled in. If they are missing, use Copy message and paste it into the email, or try: ');more()}
+    else{say('Could not open your email app. Try: ');more()}
+  });
+  document.getElementById('copy').addEventListener('click',function(){
+    var done=function(){say('Message copied. Paste it into a new email to '+TO+'.')};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(full()).then(done,function(){say('Copy failed. My email is '+TO)})}
+    else say('My email is '+TO);
+  });
+})();
+</script>
+</body>
+</html>
